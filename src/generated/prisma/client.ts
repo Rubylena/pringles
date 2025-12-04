@@ -54,3 +54,8 @@ export type Account = Prisma.AccountModel
  * 
  */
 export type Relationship = Prisma.RelationshipModel
+/**
+ * Model RelationshipActivity
+ * 
+ */
+export type RelationshipActivity = Prisma.RelationshipActivityModel

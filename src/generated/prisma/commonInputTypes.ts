@@ -178,6 +178,40 @@ export type EnumRelationshipStatusWithAggregatesFilter<$PrismaModel = never> = {
   _max?: Prisma.NestedEnumRelationshipStatusFilter<$PrismaModel>
 }
 
+export type EnumRelationshipActionFilter<$PrismaModel = never> = {
+  equals?: $Enums.RelationshipAction | Prisma.EnumRelationshipActionFieldRefInput<$PrismaModel>
+  in?: $Enums.RelationshipAction[]
+  notIn?: $Enums.RelationshipAction[]
+  not?: Prisma.NestedEnumRelationshipActionFilter<$PrismaModel> | $Enums.RelationshipAction
+}
+
+export type EnumRelationshipStatusNullableFilter<$PrismaModel = never> = {
+  equals?: $Enums.RelationshipStatus | Prisma.EnumRelationshipStatusFieldRefInput<$PrismaModel> | null
+  in?: $Enums.RelationshipStatus[] | null
+  notIn?: $Enums.RelationshipStatus[] | null
+  not?: Prisma.NestedEnumRelationshipStatusNullableFilter<$PrismaModel> | $Enums.RelationshipStatus | null
+}
+
+export type EnumRelationshipActionWithAggregatesFilter<$PrismaModel = never> = {
+  equals?: $Enums.RelationshipAction | Prisma.EnumRelationshipActionFieldRefInput<$PrismaModel>
+  in?: $Enums.RelationshipAction[]
+  notIn?: $Enums.RelationshipAction[]
+  not?: Prisma.NestedEnumRelationshipActionWithAggregatesFilter<$PrismaModel> | $Enums.RelationshipAction
+  _count?: Prisma.NestedIntFilter<$PrismaModel>
+  _min?: Prisma.NestedEnumRelationshipActionFilter<$PrismaModel>
+  _max?: Prisma.NestedEnumRelationshipActionFilter<$PrismaModel>
+}
+
+export type EnumRelationshipStatusNullableWithAggregatesFilter<$PrismaModel = never> = {
+  equals?: $Enums.RelationshipStatus | Prisma.EnumRelationshipStatusFieldRefInput<$PrismaModel> | null
+  in?: $Enums.RelationshipStatus[] | null
+  notIn?: $Enums.RelationshipStatus[] | null
+  not?: Prisma.NestedEnumRelationshipStatusNullableWithAggregatesFilter<$PrismaModel> | $Enums.RelationshipStatus | null
+  _count?: Prisma.NestedIntNullableFilter<$PrismaModel>
+  _min?: Prisma.NestedEnumRelationshipStatusNullableFilter<$PrismaModel>
+  _max?: Prisma.NestedEnumRelationshipStatusNullableFilter<$PrismaModel>
+}
+
 export type NestedStringFilter<$PrismaModel = never> = {
   equals?: string | Prisma.StringFieldRefInput<$PrismaModel>
   in?: string[]
@@ -330,6 +364,40 @@ export type NestedEnumRelationshipStatusWithAggregatesFilter<$PrismaModel = neve
   _count?: Prisma.NestedIntFilter<$PrismaModel>
   _min?: Prisma.NestedEnumRelationshipStatusFilter<$PrismaModel>
   _max?: Prisma.NestedEnumRelationshipStatusFilter<$PrismaModel>
+}
+
+export type NestedEnumRelationshipActionFilter<$PrismaModel = never> = {
+  equals?: $Enums.RelationshipAction | Prisma.EnumRelationshipActionFieldRefInput<$PrismaModel>
+  in?: $Enums.RelationshipAction[]
+  notIn?: $Enums.RelationshipAction[]
+  not?: Prisma.NestedEnumRelationshipActionFilter<$PrismaModel> | $Enums.RelationshipAction
+}
+
+export type NestedEnumRelationshipStatusNullableFilter<$PrismaModel = never> = {
+  equals?: $Enums.RelationshipStatus | Prisma.EnumRelationshipStatusFieldRefInput<$PrismaModel> | null
+  in?: $Enums.RelationshipStatus[] | null
+  notIn?: $Enums.RelationshipStatus[] | null
+  not?: Prisma.NestedEnumRelationshipStatusNullableFilter<$PrismaModel> | $Enums.RelationshipStatus | null
+}
+
+export type NestedEnumRelationshipActionWithAggregatesFilter<$PrismaModel = never> = {
+  equals?: $Enums.RelationshipAction | Prisma.EnumRelationshipActionFieldRefInput<$PrismaModel>
+  in?: $Enums.RelationshipAction[]
+  notIn?: $Enums.RelationshipAction[]
+  not?: Prisma.NestedEnumRelationshipActionWithAggregatesFilter<$PrismaModel> | $Enums.RelationshipAction
+  _count?: Prisma.NestedIntFilter<$PrismaModel>
+  _min?: Prisma.NestedEnumRelationshipActionFilter<$PrismaModel>
+  _max?: Prisma.NestedEnumRelationshipActionFilter<$PrismaModel>
+}
+
+export type NestedEnumRelationshipStatusNullableWithAggregatesFilter<$PrismaModel = never> = {
+  equals?: $Enums.RelationshipStatus | Prisma.EnumRelationshipStatusFieldRefInput<$PrismaModel> | null
+  in?: $Enums.RelationshipStatus[] | null
+  notIn?: $Enums.RelationshipStatus[] | null
+  not?: Prisma.NestedEnumRelationshipStatusNullableWithAggregatesFilter<$PrismaModel> | $Enums.RelationshipStatus | null
+  _count?: Prisma.NestedIntNullableFilter<$PrismaModel>
+  _min?: Prisma.NestedEnumRelationshipStatusNullableFilter<$PrismaModel>
+  _max?: Prisma.NestedEnumRelationshipStatusNullableFilter<$PrismaModel>
 }
 
 

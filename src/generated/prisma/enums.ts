@@ -16,3 +16,16 @@ export const RelationshipStatus = {
 } as const
 
 export type RelationshipStatus = (typeof RelationshipStatus)[keyof typeof RelationshipStatus]
+
+
+export const RelationshipAction = {
+  REQUEST_SENT: 'REQUEST_SENT',
+  REQUEST_ACCEPTED: 'REQUEST_ACCEPTED',
+  REQUEST_REJECTED: 'REQUEST_REJECTED',
+  REQUEST_CANCELLED: 'REQUEST_CANCELLED',
+  RELATIONSHIP_REMOVED: 'RELATIONSHIP_REMOVED',
+  RELATIONSHIP_BLOCKED: 'RELATIONSHIP_BLOCKED',
+  RELATIONSHIP_UNBLOCKED: 'RELATIONSHIP_UNBLOCKED'
+} as const
+
+export type RelationshipAction = (typeof RelationshipAction)[keyof typeof RelationshipAction]

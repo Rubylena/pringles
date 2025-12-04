@@ -69,7 +69,9 @@ export default function FriendsPage() {
     onConfirm: () => {},
   });
   const [activities, setActivities] = useState<Record<string, Activity[]>>({});
-  const [expandedRelationships, setExpandedRelationships] = useState<Set<string>>(new Set());
+  const [expandedRelationships, setExpandedRelationships] = useState<
+    Set<string>
+  >(new Set());
 
   useEffect(() => {
     if (status === "unauthenticated") {
@@ -125,7 +127,9 @@ export default function FriendsPage() {
 
   const fetchActivities = async (relationshipId: string) => {
     try {
-      const response = await fetch(`/api/relationships/${relationshipId}/activities`);
+      const response = await fetch(
+        `/api/relationships/${relationshipId}/activities`
+      );
       if (response.ok) {
         const data = await response.json();
         setActivities((prev) => ({
@@ -180,7 +184,9 @@ export default function FriendsPage() {
     setConfirmDialog({
       isOpen: true,
       title: "Send Friend Request",
-      message: `Are you sure you want to send a friend request to ${user.name || user.email}?`,
+      message: `Are you sure you want to send a friend request to ${
+        user.name || user.email
+      }?`,
       confirmText: "Send Request",
       cancelText: "Cancel",
       variant: "primary",
@@ -205,9 +211,10 @@ export default function FriendsPage() {
       });
 
       if (response.ok) {
-        const message = newStatus === "ACCEPTED" 
-          ? "Friend request accepted!" 
-          : "Request rejected";
+        const message =
+          newStatus === "ACCEPTED"
+            ? "Friend request accepted!"
+            : "Request rejected";
         toast.success(message);
         fetchRelationships();
         // Refresh activities if expanded
@@ -228,7 +235,9 @@ export default function FriendsPage() {
     setConfirmDialog({
       isOpen: true,
       title: "Accept Friend Request",
-      message: `Are you sure you want to accept the friend request from ${otherUser.name || otherUser.email}?`,
+      message: `Are you sure you want to accept the friend request from ${
+        otherUser.name || otherUser.email
+      }?`,
       confirmText: "Accept",
       cancelText: "Cancel",
       variant: "primary",
@@ -243,7 +252,9 @@ export default function FriendsPage() {
     setConfirmDialog({
       isOpen: true,
       title: "Reject Friend Request",
-      message: `Are you sure you want to reject the friend request from ${otherUser.name || otherUser.email}?`,
+      message: `Are you sure you want to reject the friend request from ${
+        otherUser.name || otherUser.email
+      }?`,
       confirmText: "Reject",
       cancelText: "Cancel",
       variant: "warning",
@@ -283,13 +294,23 @@ export default function FriendsPage() {
     }
   };
 
-  const handleDeleteClick = (relationship: Relationship, otherUser: User, actionLabel: string) => {
+  const handleDeleteClick = (
+    relationship: Relationship,
+    otherUser: User,
+    actionLabel: string
+  ) => {
     setConfirmDialog({
       isOpen: true,
-      title: actionLabel === "Cancel" ? "Cancel Friend Request" : "Remove Friend",
-      message: actionLabel === "Cancel"
-        ? `Are you sure you want to cancel the friend request to ${otherUser.name || otherUser.email}?`
-        : `Are you sure you want to remove ${otherUser.name || otherUser.email} from your friends? This action cannot be undone.`,
+      title:
+        actionLabel === "Cancel" ? "Cancel Friend Request" : "Remove Friend",
+      message:
+        actionLabel === "Cancel"
+          ? `Are you sure you want to cancel the friend request to ${
+              otherUser.name || otherUser.email
+            }?`
+          : `Are you sure you want to remove ${
+              otherUser.name || otherUser.email
+            } from your friends? This action cannot be undone.`,
       confirmText: actionLabel,
       cancelText: "Cancel",
       variant: "danger",
@@ -374,7 +395,7 @@ export default function FriendsPage() {
                 aria-label="Search users by email or name"
               />
               {searchResults.length > 0 && (
-                <div 
+                <div
                   className="mt-2 bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700 rounded-md shadow-lg"
                   role="listbox"
                   aria-label="Search results"
@@ -399,7 +420,9 @@ export default function FriendsPage() {
                       <button
                         onClick={() => handleSendFriendRequestClick(user)}
                         className="px-3 sm:px-4 py-2 bg-blue-600 text-white rounded-md hover:bg-blue-700 text-xs sm:text-sm w-full sm:w-auto focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-blue-500"
-                        aria-label={`Send friend request to ${user.name || user.email}`}
+                        aria-label={`Send friend request to ${
+                          user.name || user.email
+                        }`}
                       >
                         Add Friend
                       </button>
@@ -411,7 +434,7 @@ export default function FriendsPage() {
 
             {/* Tabs */}
             <div className="border-b border-gray-200 dark:border-gray-700 mb-6 overflow-x-auto">
-              <nav 
+              <nav
                 className="-mb-px flex space-x-4 sm:space-x-8 min-w-max sm:min-w-0"
                 role="tablist"
                 aria-label="Relationship filters"
@@ -445,9 +468,16 @@ export default function FriendsPage() {
             </div>
 
             {/* Relationships List */}
-            <div className="space-y-4" role="region" aria-label="Relationships list">
+            <div
+              className="space-y-4"
+              role="region"
+              aria-label="Relationships list"
+            >
               {relationships.length === 0 ? (
-                <p className="text-gray-500 dark:text-gray-400 text-center py-8" role="status">
+                <p
+                  className="text-gray-500 dark:text-gray-400 text-center py-8"
+                  role="status"
+                >
                   No relationships found.
                 </p>
               ) : (
@@ -464,7 +494,8 @@ export default function FriendsPage() {
                   }
 
                   const isExpanded = expandedRelationships.has(relationship.id);
-                  const relationshipActivities = activities[relationship.id] || [];
+                  const relationshipActivities =
+                    activities[relationship.id] || [];
 
                   return (
                     <div
@@ -477,22 +508,30 @@ export default function FriendsPage() {
                             <div className="relative w-12 h-12 shrink-0">
                               <Image
                                 src={otherUser.account.avatar}
-                                alt={`${otherUser.name || otherUser.email}'s avatar`}
+                                alt={`${
+                                  otherUser.name || otherUser.email
+                                }'s avatar`}
                                 width={48}
                                 height={48}
                                 className="rounded-full"
                                 onError={(e) => {
-                                  e.currentTarget.style.display = 'none';
-                                  const fallback = e.currentTarget.parentElement?.nextElementSibling as HTMLElement;
-                                  if (fallback) fallback.style.display = 'flex';
+                                  e.currentTarget.style.display = "none";
+                                  const fallback = e.currentTarget.parentElement
+                                    ?.nextElementSibling as HTMLElement;
+                                  if (fallback) fallback.style.display = "flex";
                                 }}
                               />
                             </div>
                           ) : null}
-                          <div 
-                            className={`w-12 h-12 rounded-full bg-gray-300 dark:bg-gray-600 flex items-center justify-center shrink-0 ${otherUser.account?.avatar ? 'hidden' : ''}`}
+                          <div
+                            className={`w-12 h-12 rounded-full bg-gray-300 dark:bg-gray-600 flex items-center justify-center shrink-0 ${
+                              otherUser.account?.avatar ? "hidden" : ""
+                            }`}
                           >
-                            <span className="text-gray-600 dark:text-gray-300" aria-hidden="true">
+                            <span
+                              className="text-gray-600 dark:text-gray-300"
+                              aria-hidden="true"
+                            >
                               {(otherUser.name ||
                                 otherUser.email)?.[0]?.toUpperCase() || "?"}
                             </span>
@@ -507,51 +546,85 @@ export default function FriendsPage() {
                               </p>
                             )}
                             <p className="text-xs text-gray-400 dark:text-gray-500">
-                              Status: <span className="capitalize">{relationship.status.toLowerCase()}</span>
+                              Status:{" "}
+                              <span className="capitalize">
+                                {relationship.status.toLowerCase()}
+                              </span>
                             </p>
                           </div>
                         </div>
                         <div className="flex flex-wrap gap-2 w-full sm:w-auto">
-                          {relationship.status === "PENDING" && !isRequester && (
-                            <>
-                              <button
-                                onClick={() => handleAcceptClick(relationship, otherUser)}
-                                className="px-3 sm:px-4 py-2 bg-green-600 text-white rounded-md hover:bg-green-700 text-xs sm:text-sm flex-1 sm:flex-none focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-green-500"
-                                aria-label={`Accept friend request from ${otherUser.name || otherUser.email}`}
-                              >
-                                Accept
-                              </button>
-                              <button
-                                onClick={() => handleRejectClick(relationship, otherUser)}
-                                className="px-3 sm:px-4 py-2 bg-red-600 text-white rounded-md hover:bg-red-700 text-xs sm:text-sm flex-1 sm:flex-none focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-red-500"
-                                aria-label={`Reject friend request from ${otherUser.name || otherUser.email}`}
-                              >
-                                Reject
-                              </button>
-                            </>
-                          )}
+                          {relationship.status === "PENDING" &&
+                            !isRequester && (
+                              <>
+                                <button
+                                  onClick={() =>
+                                    handleAcceptClick(relationship, otherUser)
+                                  }
+                                  className="px-3 sm:px-4 py-2 bg-green-600 text-white rounded-md hover:bg-green-700 text-xs sm:text-sm flex-1 sm:flex-none focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-green-500"
+                                  aria-label={`Accept friend request from ${
+                                    otherUser.name || otherUser.email
+                                  }`}
+                                >
+                                  Accept
+                                </button>
+                                <button
+                                  onClick={() =>
+                                    handleRejectClick(relationship, otherUser)
+                                  }
+                                  className="px-3 sm:px-4 py-2 bg-red-600 text-white rounded-md hover:bg-red-700 text-xs sm:text-sm flex-1 sm:flex-none focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-red-500"
+                                  aria-label={`Reject friend request from ${
+                                    otherUser.name || otherUser.email
+                                  }`}
+                                >
+                                  Reject
+                                </button>
+                              </>
+                            )}
                           {relationship.status === "ACCEPTED" && (
                             <button
-                              onClick={() => handleDeleteClick(relationship, otherUser, "Remove")}
+                              onClick={() =>
+                                handleDeleteClick(
+                                  relationship,
+                                  otherUser,
+                                  "Remove"
+                                )
+                              }
                               className="px-3 sm:px-4 py-2 bg-red-600 text-white rounded-md hover:bg-red-700 text-xs sm:text-sm w-full sm:w-auto focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-red-500"
-                              aria-label={`Remove ${otherUser.name || otherUser.email} from friends`}
+                              aria-label={`Remove ${
+                                otherUser.name || otherUser.email
+                              } from friends`}
                             >
                               Remove
                             </button>
                           )}
                           {relationship.status === "PENDING" && isRequester && (
                             <button
-                              onClick={() => handleDeleteClick(relationship, otherUser, "Cancel")}
+                              onClick={() =>
+                                handleDeleteClick(
+                                  relationship,
+                                  otherUser,
+                                  "Cancel"
+                                )
+                              }
                               className="px-3 sm:px-4 py-2 bg-gray-600 text-white rounded-md hover:bg-gray-700 text-xs sm:text-sm w-full sm:w-auto focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-gray-500"
-                              aria-label={`Cancel friend request to ${otherUser.name || otherUser.email}`}
+                              aria-label={`Cancel friend request to ${
+                                otherUser.name || otherUser.email
+                              }`}
                             >
                               Cancel
                             </button>
                           )}
                           <button
-                            onClick={() => toggleActivityHistory(relationship.id)}
+                            onClick={() =>
+                              toggleActivityHistory(relationship.id)
+                            }
                             className="px-3 sm:px-4 py-2 bg-gray-200 dark:bg-gray-700 text-gray-700 dark:text-gray-300 rounded-md hover:bg-gray-300 dark:hover:bg-gray-600 text-xs sm:text-sm focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-gray-500"
-                            aria-label={isExpanded ? "Hide activity history" : "Show activity history"}
+                            aria-label={
+                              isExpanded
+                                ? "Hide activity history"
+                                : "Show activity history"
+                            }
                             aria-expanded={isExpanded}
                           >
                             {isExpanded ? "Hide History" : "View History"}
@@ -568,7 +641,11 @@ export default function FriendsPage() {
                               No activity history available.
                             </p>
                           ) : (
-                            <div className="space-y-2" role="list" aria-label="Activity history">
+                            <div
+                              className="space-y-2"
+                              role="list"
+                              aria-label="Activity history"
+                            >
                               {relationshipActivities.map((activity) => {
                                 const actionLabels: Record<string, string> = {
                                   REQUEST_SENT: "Friend request sent",
@@ -577,11 +654,17 @@ export default function FriendsPage() {
                                   REQUEST_CANCELLED: "Friend request cancelled",
                                   RELATIONSHIP_REMOVED: "Relationship removed",
                                   RELATIONSHIP_BLOCKED: "Relationship blocked",
-                                  RELATIONSHIP_UNBLOCKED: "Relationship unblocked",
+                                  RELATIONSHIP_UNBLOCKED:
+                                    "Relationship unblocked",
                                 };
-                                const isCurrentUser = activity.performedBy.id === session.user.id;
-                                const actionLabel = actionLabels[activity.action] || activity.action;
-                                const date = new Date(activity.createdAt).toLocaleString();
+                                const isCurrentUser =
+                                  activity.performedBy.id === session.user.id;
+                                const actionLabel =
+                                  actionLabels[activity.action] ||
+                                  activity.action;
+                                const date = new Date(
+                                  activity.createdAt
+                                ).toLocaleString();
 
                                 return (
                                   <div
@@ -592,7 +675,10 @@ export default function FriendsPage() {
                                     <div className="flex-1 min-w-0">
                                       <p className="text-sm text-gray-900 dark:text-white">
                                         <span className="font-medium">
-                                          {isCurrentUser ? "You" : activity.performedBy.name || activity.performedBy.email}
+                                          {isCurrentUser
+                                            ? "You"
+                                            : activity.performedBy.name ||
+                                              activity.performedBy.email}
                                         </span>{" "}
                                         {actionLabel.toLowerCase()}
                                       </p>

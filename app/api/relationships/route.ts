@@ -233,19 +233,12 @@ export async function POST(request: NextRequest) {
       );
     }
 
+    // Create relationship first
     const relationship = await prisma.relationship.create({
       data: {
         requesterId: session.user.id,
         addresseeId,
         status: "PENDING",
-        activities: {
-          create: {
-            action: "REQUEST_SENT",
-            performedById: session.user.id,
-            previousStatus: null,
-            newStatus: "PENDING",
-          },
-        },
       },
       include: {
         addressee: {
@@ -263,6 +256,43 @@ export async function POST(request: NextRequest) {
         },
       },
     });
+
+    // Create activity record (if Prisma client has been regenerated)
+    // Note: Run `npm run prisma:generate` after migration to enable activity tracking
+    try {
+      // Check if relationshipActivity exists in Prisma client
+      if ("relationshipActivity" in prisma) {
+        const prismaWithActivity = prisma as typeof prisma & {
+          relationshipActivity: {
+            create: (args: {
+              data: {
+                relationshipId: string;
+                action: string;
+                performedById: string;
+                previousStatus: null;
+                newStatus: string;
+              };
+            }) => Promise<unknown>;
+          };
+        };
+        await prismaWithActivity.relationshipActivity.create({
+          data: {
+            relationshipId: relationship.id,
+            action: "REQUEST_SENT",
+            performedById: session.user.id,
+            previousStatus: null,
+            newStatus: "PENDING",
+          },
+        });
+      }
+    } catch (activityError) {
+      // Log error but don't fail the request if activity creation fails
+      // This allows the feature to work even if migration hasn't been applied or client not regenerated
+      console.warn(
+        "Activity tracking not available (run 'npm run prisma:generate' to enable):",
+        activityError
+      );
+    }
 
     return NextResponse.json(relationship, { status: 201 });
   } catch (error) {

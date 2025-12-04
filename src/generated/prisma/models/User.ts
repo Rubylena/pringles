@@ -193,6 +193,7 @@ export type UserWhereInput = {
   account?: Prisma.XOR<Prisma.AccountNullableScalarRelationFilter, Prisma.AccountWhereInput> | null
   sentRequests?: Prisma.RelationshipListRelationFilter
   receivedRequests?: Prisma.RelationshipListRelationFilter
+  activities?: Prisma.RelationshipActivityListRelationFilter
 }
 
 export type UserOrderByWithRelationInput = {
@@ -205,6 +206,7 @@ export type UserOrderByWithRelationInput = {
   account?: Prisma.AccountOrderByWithRelationInput
   sentRequests?: Prisma.RelationshipOrderByRelationAggregateInput
   receivedRequests?: Prisma.RelationshipOrderByRelationAggregateInput
+  activities?: Prisma.RelationshipActivityOrderByRelationAggregateInput
   _relevance?: Prisma.UserOrderByRelevanceInput
 }
 
@@ -221,6 +223,7 @@ export type UserWhereUniqueInput = Prisma.AtLeast<{
   account?: Prisma.XOR<Prisma.AccountNullableScalarRelationFilter, Prisma.AccountWhereInput> | null
   sentRequests?: Prisma.RelationshipListRelationFilter
   receivedRequests?: Prisma.RelationshipListRelationFilter
+  activities?: Prisma.RelationshipActivityListRelationFilter
 }, "id" | "email">
 
 export type UserOrderByWithAggregationInput = {
@@ -257,6 +260,7 @@ export type UserCreateInput = {
   account?: Prisma.AccountCreateNestedOneWithoutUserInput
   sentRequests?: Prisma.RelationshipCreateNestedManyWithoutRequesterInput
   receivedRequests?: Prisma.RelationshipCreateNestedManyWithoutAddresseeInput
+  activities?: Prisma.RelationshipActivityCreateNestedManyWithoutPerformedByInput
 }
 
 export type UserUncheckedCreateInput = {
@@ -269,6 +273,7 @@ export type UserUncheckedCreateInput = {
   account?: Prisma.AccountUncheckedCreateNestedOneWithoutUserInput
   sentRequests?: Prisma.RelationshipUncheckedCreateNestedManyWithoutRequesterInput
   receivedRequests?: Prisma.RelationshipUncheckedCreateNestedManyWithoutAddresseeInput
+  activities?: Prisma.RelationshipActivityUncheckedCreateNestedManyWithoutPerformedByInput
 }
 
 export type UserUpdateInput = {
@@ -281,6 +286,7 @@ export type UserUpdateInput = {
   account?: Prisma.AccountUpdateOneWithoutUserNestedInput
   sentRequests?: Prisma.RelationshipUpdateManyWithoutRequesterNestedInput
   receivedRequests?: Prisma.RelationshipUpdateManyWithoutAddresseeNestedInput
+  activities?: Prisma.RelationshipActivityUpdateManyWithoutPerformedByNestedInput
 }
 
 export type UserUncheckedUpdateInput = {
@@ -293,6 +299,7 @@ export type UserUncheckedUpdateInput = {
   account?: Prisma.AccountUncheckedUpdateOneWithoutUserNestedInput
   sentRequests?: Prisma.RelationshipUncheckedUpdateManyWithoutRequesterNestedInput
   receivedRequests?: Prisma.RelationshipUncheckedUpdateManyWithoutAddresseeNestedInput
+  activities?: Prisma.RelationshipActivityUncheckedUpdateManyWithoutPerformedByNestedInput
 }
 
 export type UserCreateManyInput = {
@@ -414,6 +421,20 @@ export type UserUpdateOneRequiredWithoutReceivedRequestsNestedInput = {
   update?: Prisma.XOR<Prisma.XOR<Prisma.UserUpdateToOneWithWhereWithoutReceivedRequestsInput, Prisma.UserUpdateWithoutReceivedRequestsInput>, Prisma.UserUncheckedUpdateWithoutReceivedRequestsInput>
 }
 
+export type UserCreateNestedOneWithoutActivitiesInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutActivitiesInput, Prisma.UserUncheckedCreateWithoutActivitiesInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutActivitiesInput
+  connect?: Prisma.UserWhereUniqueInput
+}
+
+export type UserUpdateOneRequiredWithoutActivitiesNestedInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutActivitiesInput, Prisma.UserUncheckedCreateWithoutActivitiesInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutActivitiesInput
+  upsert?: Prisma.UserUpsertWithoutActivitiesInput
+  connect?: Prisma.UserWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.UserUpdateToOneWithWhereWithoutActivitiesInput, Prisma.UserUpdateWithoutActivitiesInput>, Prisma.UserUncheckedUpdateWithoutActivitiesInput>
+}
+
 export type UserCreateWithoutAccountInput = {
   id?: string
   email: string
@@ -423,6 +444,7 @@ export type UserCreateWithoutAccountInput = {
   updatedAt?: Date | string
   sentRequests?: Prisma.RelationshipCreateNestedManyWithoutRequesterInput
   receivedRequests?: Prisma.RelationshipCreateNestedManyWithoutAddresseeInput
+  activities?: Prisma.RelationshipActivityCreateNestedManyWithoutPerformedByInput
 }
 
 export type UserUncheckedCreateWithoutAccountInput = {
@@ -434,6 +456,7 @@ export type UserUncheckedCreateWithoutAccountInput = {
   updatedAt?: Date | string
   sentRequests?: Prisma.RelationshipUncheckedCreateNestedManyWithoutRequesterInput
   receivedRequests?: Prisma.RelationshipUncheckedCreateNestedManyWithoutAddresseeInput
+  activities?: Prisma.RelationshipActivityUncheckedCreateNestedManyWithoutPerformedByInput
 }
 
 export type UserCreateOrConnectWithoutAccountInput = {
@@ -461,6 +484,7 @@ export type UserUpdateWithoutAccountInput = {
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   sentRequests?: Prisma.RelationshipUpdateManyWithoutRequesterNestedInput
   receivedRequests?: Prisma.RelationshipUpdateManyWithoutAddresseeNestedInput
+  activities?: Prisma.RelationshipActivityUpdateManyWithoutPerformedByNestedInput
 }
 
 export type UserUncheckedUpdateWithoutAccountInput = {
@@ -472,6 +496,7 @@ export type UserUncheckedUpdateWithoutAccountInput = {
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   sentRequests?: Prisma.RelationshipUncheckedUpdateManyWithoutRequesterNestedInput
   receivedRequests?: Prisma.RelationshipUncheckedUpdateManyWithoutAddresseeNestedInput
+  activities?: Prisma.RelationshipActivityUncheckedUpdateManyWithoutPerformedByNestedInput
 }
 
 export type UserCreateWithoutSentRequestsInput = {
@@ -483,6 +508,7 @@ export type UserCreateWithoutSentRequestsInput = {
   updatedAt?: Date | string
   account?: Prisma.AccountCreateNestedOneWithoutUserInput
   receivedRequests?: Prisma.RelationshipCreateNestedManyWithoutAddresseeInput
+  activities?: Prisma.RelationshipActivityCreateNestedManyWithoutPerformedByInput
 }
 
 export type UserUncheckedCreateWithoutSentRequestsInput = {
@@ -494,6 +520,7 @@ export type UserUncheckedCreateWithoutSentRequestsInput = {
   updatedAt?: Date | string
   account?: Prisma.AccountUncheckedCreateNestedOneWithoutUserInput
   receivedRequests?: Prisma.RelationshipUncheckedCreateNestedManyWithoutAddresseeInput
+  activities?: Prisma.RelationshipActivityUncheckedCreateNestedManyWithoutPerformedByInput
 }
 
 export type UserCreateOrConnectWithoutSentRequestsInput = {
@@ -510,6 +537,7 @@ export type UserCreateWithoutReceivedRequestsInput = {
   updatedAt?: Date | string
   account?: Prisma.AccountCreateNestedOneWithoutUserInput
   sentRequests?: Prisma.RelationshipCreateNestedManyWithoutRequesterInput
+  activities?: Prisma.RelationshipActivityCreateNestedManyWithoutPerformedByInput
 }
 
 export type UserUncheckedCreateWithoutReceivedRequestsInput = {
@@ -521,6 +549,7 @@ export type UserUncheckedCreateWithoutReceivedRequestsInput = {
   updatedAt?: Date | string
   account?: Prisma.AccountUncheckedCreateNestedOneWithoutUserInput
   sentRequests?: Prisma.RelationshipUncheckedCreateNestedManyWithoutRequesterInput
+  activities?: Prisma.RelationshipActivityUncheckedCreateNestedManyWithoutPerformedByInput
 }
 
 export type UserCreateOrConnectWithoutReceivedRequestsInput = {
@@ -548,6 +577,7 @@ export type UserUpdateWithoutSentRequestsInput = {
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   account?: Prisma.AccountUpdateOneWithoutUserNestedInput
   receivedRequests?: Prisma.RelationshipUpdateManyWithoutAddresseeNestedInput
+  activities?: Prisma.RelationshipActivityUpdateManyWithoutPerformedByNestedInput
 }
 
 export type UserUncheckedUpdateWithoutSentRequestsInput = {
@@ -559,6 +589,7 @@ export type UserUncheckedUpdateWithoutSentRequestsInput = {
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   account?: Prisma.AccountUncheckedUpdateOneWithoutUserNestedInput
   receivedRequests?: Prisma.RelationshipUncheckedUpdateManyWithoutAddresseeNestedInput
+  activities?: Prisma.RelationshipActivityUncheckedUpdateManyWithoutPerformedByNestedInput
 }
 
 export type UserUpsertWithoutReceivedRequestsInput = {
@@ -581,6 +612,7 @@ export type UserUpdateWithoutReceivedRequestsInput = {
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   account?: Prisma.AccountUpdateOneWithoutUserNestedInput
   sentRequests?: Prisma.RelationshipUpdateManyWithoutRequesterNestedInput
+  activities?: Prisma.RelationshipActivityUpdateManyWithoutPerformedByNestedInput
 }
 
 export type UserUncheckedUpdateWithoutReceivedRequestsInput = {
@@ -592,6 +624,71 @@ export type UserUncheckedUpdateWithoutReceivedRequestsInput = {
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   account?: Prisma.AccountUncheckedUpdateOneWithoutUserNestedInput
   sentRequests?: Prisma.RelationshipUncheckedUpdateManyWithoutRequesterNestedInput
+  activities?: Prisma.RelationshipActivityUncheckedUpdateManyWithoutPerformedByNestedInput
+}
+
+export type UserCreateWithoutActivitiesInput = {
+  id?: string
+  email: string
+  password: string
+  name?: string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  account?: Prisma.AccountCreateNestedOneWithoutUserInput
+  sentRequests?: Prisma.RelationshipCreateNestedManyWithoutRequesterInput
+  receivedRequests?: Prisma.RelationshipCreateNestedManyWithoutAddresseeInput
+}
+
+export type UserUncheckedCreateWithoutActivitiesInput = {
+  id?: string
+  email: string
+  password: string
+  name?: string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  account?: Prisma.AccountUncheckedCreateNestedOneWithoutUserInput
+  sentRequests?: Prisma.RelationshipUncheckedCreateNestedManyWithoutRequesterInput
+  receivedRequests?: Prisma.RelationshipUncheckedCreateNestedManyWithoutAddresseeInput
+}
+
+export type UserCreateOrConnectWithoutActivitiesInput = {
+  where: Prisma.UserWhereUniqueInput
+  create: Prisma.XOR<Prisma.UserCreateWithoutActivitiesInput, Prisma.UserUncheckedCreateWithoutActivitiesInput>
+}
+
+export type UserUpsertWithoutActivitiesInput = {
+  update: Prisma.XOR<Prisma.UserUpdateWithoutActivitiesInput, Prisma.UserUncheckedUpdateWithoutActivitiesInput>
+  create: Prisma.XOR<Prisma.UserCreateWithoutActivitiesInput, Prisma.UserUncheckedCreateWithoutActivitiesInput>
+  where?: Prisma.UserWhereInput
+}
+
+export type UserUpdateToOneWithWhereWithoutActivitiesInput = {
+  where?: Prisma.UserWhereInput
+  data: Prisma.XOR<Prisma.UserUpdateWithoutActivitiesInput, Prisma.UserUncheckedUpdateWithoutActivitiesInput>
+}
+
+export type UserUpdateWithoutActivitiesInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  password?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  account?: Prisma.AccountUpdateOneWithoutUserNestedInput
+  sentRequests?: Prisma.RelationshipUpdateManyWithoutRequesterNestedInput
+  receivedRequests?: Prisma.RelationshipUpdateManyWithoutAddresseeNestedInput
+}
+
+export type UserUncheckedUpdateWithoutActivitiesInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  password?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  account?: Prisma.AccountUncheckedUpdateOneWithoutUserNestedInput
+  sentRequests?: Prisma.RelationshipUncheckedUpdateManyWithoutRequesterNestedInput
+  receivedRequests?: Prisma.RelationshipUncheckedUpdateManyWithoutAddresseeNestedInput
 }
 
 
@@ -602,11 +699,13 @@ export type UserUncheckedUpdateWithoutReceivedRequestsInput = {
 export type UserCountOutputType = {
   sentRequests: number
   receivedRequests: number
+  activities: number
 }
 
 export type UserCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   sentRequests?: boolean | UserCountOutputTypeCountSentRequestsArgs
   receivedRequests?: boolean | UserCountOutputTypeCountReceivedRequestsArgs
+  activities?: boolean | UserCountOutputTypeCountActivitiesArgs
 }
 
 /**
@@ -633,6 +732,13 @@ export type UserCountOutputTypeCountReceivedRequestsArgs<ExtArgs extends runtime
   where?: Prisma.RelationshipWhereInput
 }
 
+/**
+ * UserCountOutputType without action
+ */
+export type UserCountOutputTypeCountActivitiesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.RelationshipActivityWhereInput
+}
+
 
 export type UserSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
@@ -644,6 +750,7 @@ export type UserSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = r
   account?: boolean | Prisma.User$accountArgs<ExtArgs>
   sentRequests?: boolean | Prisma.User$sentRequestsArgs<ExtArgs>
   receivedRequests?: boolean | Prisma.User$receivedRequestsArgs<ExtArgs>
+  activities?: boolean | Prisma.User$activitiesArgs<ExtArgs>
   _count?: boolean | Prisma.UserCountOutputTypeDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["user"]>
 
@@ -663,6 +770,7 @@ export type UserInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = 
   account?: boolean | Prisma.User$accountArgs<ExtArgs>
   sentRequests?: boolean | Prisma.User$sentRequestsArgs<ExtArgs>
   receivedRequests?: boolean | Prisma.User$receivedRequestsArgs<ExtArgs>
+  activities?: boolean | Prisma.User$activitiesArgs<ExtArgs>
   _count?: boolean | Prisma.UserCountOutputTypeDefaultArgs<ExtArgs>
 }
 
@@ -672,6 +780,7 @@ export type $UserPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs =
     account: Prisma.$AccountPayload<ExtArgs> | null
     sentRequests: Prisma.$RelationshipPayload<ExtArgs>[]
     receivedRequests: Prisma.$RelationshipPayload<ExtArgs>[]
+    activities: Prisma.$RelationshipActivityPayload<ExtArgs>[]
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: string
@@ -1023,6 +1132,7 @@ export interface Prisma__UserClient<T, Null = never, ExtArgs extends runtime.Typ
   account<T extends Prisma.User$accountArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$accountArgs<ExtArgs>>): Prisma.Prisma__AccountClient<runtime.Types.Result.GetResult<Prisma.$AccountPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
   sentRequests<T extends Prisma.User$sentRequestsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$sentRequestsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$RelationshipPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   receivedRequests<T extends Prisma.User$receivedRequestsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$receivedRequestsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$RelationshipPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  activities<T extends Prisma.User$activitiesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$activitiesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$RelationshipActivityPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
    * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -1465,6 +1575,30 @@ export type User$receivedRequestsArgs<ExtArgs extends runtime.Types.Extensions.I
   take?: number
   skip?: number
   distinct?: Prisma.RelationshipScalarFieldEnum | Prisma.RelationshipScalarFieldEnum[]
+}
+
+/**
+ * User.activities
+ */
+export type User$activitiesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the RelationshipActivity
+   */
+  select?: Prisma.RelationshipActivitySelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the RelationshipActivity
+   */
+  omit?: Prisma.RelationshipActivityOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.RelationshipActivityInclude<ExtArgs> | null
+  where?: Prisma.RelationshipActivityWhereInput
+  orderBy?: Prisma.RelationshipActivityOrderByWithRelationInput | Prisma.RelationshipActivityOrderByWithRelationInput[]
+  cursor?: Prisma.RelationshipActivityWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.RelationshipActivityScalarFieldEnum | Prisma.RelationshipActivityScalarFieldEnum[]
 }
 
 /**

@@ -154,6 +154,14 @@ export default function Navbar() {
               role="menu"
             >
               <div className="px-2 pt-2 pb-3 space-y-1">
+                <div className="px-3 py-2 border-b border-gray-200 dark:border-gray-700 mb-2">
+                  <span
+                    className="text-sm text-gray-700 dark:text-gray-300 truncate"
+                    aria-label={`Logged in as ${session.user.email}`}
+                  >
+                    {session.user.email}
+                  </span>
+                </div>
                 <Link
                   href="/dashboard"
                   className="block px-3 py-2 text-base font-medium text-gray-900 dark:text-gray-100 hover:text-gray-700 dark:hover:text-gray-300 hover:bg-gray-50 dark:hover:bg-gray-800 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500"
@@ -186,6 +194,17 @@ export default function Navbar() {
                 >
                   Users
                 </Link>
+                <button
+                  onClick={() => {
+                    setMobileMenuOpen(false);
+                    setShowLogoutConfirm(true);
+                  }}
+                  className="block w-full text-left px-3 py-2 text-base font-medium text-red-600 dark:text-red-400 hover:text-red-700 dark:hover:text-red-300 hover:bg-red-50 dark:hover:bg-red-900/20 rounded-md focus:outline-none focus:ring-2 focus:ring-red-500"
+                  role="menuitem"
+                  aria-label="Sign out"
+                >
+                  Sign Out
+                </button>
               </div>
             </div>
           )}

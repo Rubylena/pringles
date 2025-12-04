@@ -11,4 +11,5 @@
 export type * from './models/User'
 export type * from './models/Account'
 export type * from './models/Relationship'
+export type * from './models/RelationshipActivity'
 export type * from './commonInputTypes'

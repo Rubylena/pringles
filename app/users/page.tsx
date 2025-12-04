@@ -86,12 +86,15 @@ export default function UsersPage() {
         toast.success("Friend request sent!");
         fetchUsers();
       } else {
-        const data = await response.json();
+        const data = await response
+          .json()
+          .catch(() => ({ error: "Unknown error" }));
+        console.error("Friend request error:", data);
         toast.error(data.error || "Failed to send request");
       }
     } catch (error) {
       console.error("Error sending request:", error);
-      toast.error("An error occurred");
+      toast.error("An error occurred while sending the request");
     }
   };
 
@@ -99,7 +102,9 @@ export default function UsersPage() {
     setConfirmDialog({
       isOpen: true,
       title: "Send Friend Request",
-      message: `Are you sure you want to send a friend request to ${user.name || user.email}?`,
+      message: `Are you sure you want to send a friend request to ${
+        user.name || user.email
+      }?`,
       confirmText: "Send Request",
       cancelText: "Cancel",
       variant: "primary",
@@ -209,17 +214,23 @@ export default function UsersPage() {
                             height={48}
                             className="rounded-full"
                             onError={(e) => {
-                              e.currentTarget.style.display = 'none';
-                              const fallback = e.currentTarget.parentElement?.nextElementSibling as HTMLElement;
-                              if (fallback) fallback.style.display = 'flex';
+                              e.currentTarget.style.display = "none";
+                              const fallback = e.currentTarget.parentElement
+                                ?.nextElementSibling as HTMLElement;
+                              if (fallback) fallback.style.display = "flex";
                             }}
                           />
                         </div>
                       ) : null}
-                      <div 
-                        className={`w-12 h-12 rounded-full bg-gray-300 dark:bg-gray-600 flex items-center justify-center shrink-0 ${user.account?.avatar ? 'hidden' : ''}`}
+                      <div
+                        className={`w-12 h-12 rounded-full bg-gray-300 dark:bg-gray-600 flex items-center justify-center shrink-0 ${
+                          user.account?.avatar ? "hidden" : ""
+                        }`}
                       >
-                        <span className="text-gray-600 dark:text-gray-300 text-lg font-semibold" aria-hidden="true">
+                        <span
+                          className="text-gray-600 dark:text-gray-300 text-lg font-semibold"
+                          aria-hidden="true"
+                        >
                           {(user.name || user.email)[0].toUpperCase()}
                         </span>
                       </div>
@@ -246,8 +257,11 @@ export default function UsersPage() {
                     </div>
                     <div className="mt-4">
                       <button
-                        onClick={() => sendFriendRequest(user.id)}
-                        className="w-full px-3 sm:px-4 py-2 bg-blue-600 text-white rounded-md hover:bg-blue-700 text-xs sm:text-sm font-medium transition-colors"
+                        onClick={() => handleSendFriendRequestClick(user)}
+                        className="w-full px-3 sm:px-4 py-2 bg-blue-600 text-white rounded-md hover:bg-blue-700 text-xs sm:text-sm font-medium transition-colors focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-blue-500"
+                        aria-label={`Send friend request to ${
+                          user.name || user.email
+                        }`}
                       >
                         Send Friend Request
                       </button>
@@ -259,6 +273,18 @@ export default function UsersPage() {
           </div>
         </div>
       </div>
+      <ConfirmDialog
+        isOpen={confirmDialog.isOpen}
+        title={confirmDialog.title}
+        message={confirmDialog.message}
+        confirmText={confirmDialog.confirmText}
+        cancelText={confirmDialog.cancelText}
+        confirmVariant={confirmDialog.variant}
+        onConfirm={confirmDialog.onConfirm}
+        onCancel={() => {
+          setConfirmDialog({ ...confirmDialog, isOpen: false });
+        }}
+      />
     </>
   );
 }

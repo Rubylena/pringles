@@ -386,7 +386,8 @@ type FieldRefInputType<Model, FieldType> = Model extends never ? never : FieldRe
 export const ModelName = {
   User: 'User',
   Account: 'Account',
-  Relationship: 'Relationship'
+  Relationship: 'Relationship',
+  RelationshipActivity: 'RelationshipActivity'
 } as const
 
 export type ModelName = (typeof ModelName)[keyof typeof ModelName]
@@ -402,7 +403,7 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
     omit: GlobalOmitOptions
   }
   meta: {
-    modelProps: "user" | "account" | "relationship"
+    modelProps: "user" | "account" | "relationship" | "relationshipActivity"
     txIsolationLevel: TransactionIsolationLevel
   }
   model: {
@@ -604,6 +605,72 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
         }
       }
     }
+    RelationshipActivity: {
+      payload: Prisma.$RelationshipActivityPayload<ExtArgs>
+      fields: Prisma.RelationshipActivityFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.RelationshipActivityFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$RelationshipActivityPayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.RelationshipActivityFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$RelationshipActivityPayload>
+        }
+        findFirst: {
+          args: Prisma.RelationshipActivityFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$RelationshipActivityPayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.RelationshipActivityFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$RelationshipActivityPayload>
+        }
+        findMany: {
+          args: Prisma.RelationshipActivityFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$RelationshipActivityPayload>[]
+        }
+        create: {
+          args: Prisma.RelationshipActivityCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$RelationshipActivityPayload>
+        }
+        createMany: {
+          args: Prisma.RelationshipActivityCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        delete: {
+          args: Prisma.RelationshipActivityDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$RelationshipActivityPayload>
+        }
+        update: {
+          args: Prisma.RelationshipActivityUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$RelationshipActivityPayload>
+        }
+        deleteMany: {
+          args: Prisma.RelationshipActivityDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.RelationshipActivityUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        upsert: {
+          args: Prisma.RelationshipActivityUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$RelationshipActivityPayload>
+        }
+        aggregate: {
+          args: Prisma.RelationshipActivityAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateRelationshipActivity>
+        }
+        groupBy: {
+          args: Prisma.RelationshipActivityGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.RelationshipActivityGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.RelationshipActivityCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.RelationshipActivityCountAggregateOutputType> | number
+        }
+      }
+    }
   }
 } & {
   other: {
@@ -682,6 +749,19 @@ export const RelationshipScalarFieldEnum = {
 export type RelationshipScalarFieldEnum = (typeof RelationshipScalarFieldEnum)[keyof typeof RelationshipScalarFieldEnum]
 
 
+export const RelationshipActivityScalarFieldEnum = {
+  id: 'id',
+  relationshipId: 'relationshipId',
+  action: 'action',
+  performedById: 'performedById',
+  previousStatus: 'previousStatus',
+  newStatus: 'newStatus',
+  createdAt: 'createdAt'
+} as const
+
+export type RelationshipActivityScalarFieldEnum = (typeof RelationshipActivityScalarFieldEnum)[keyof typeof RelationshipActivityScalarFieldEnum]
+
+
 export const SortOrder = {
   asc: 'asc',
   desc: 'desc'
@@ -754,6 +834,15 @@ export const RelationshipOrderByRelevanceFieldEnum = {
 export type RelationshipOrderByRelevanceFieldEnum = (typeof RelationshipOrderByRelevanceFieldEnum)[keyof typeof RelationshipOrderByRelevanceFieldEnum]
 
 
+export const RelationshipActivityOrderByRelevanceFieldEnum = {
+  id: 'id',
+  relationshipId: 'relationshipId',
+  performedById: 'performedById'
+} as const
+
+export type RelationshipActivityOrderByRelevanceFieldEnum = (typeof RelationshipActivityOrderByRelevanceFieldEnum)[keyof typeof RelationshipActivityOrderByRelevanceFieldEnum]
+
+
 
 /**
  * Field references
@@ -792,6 +881,13 @@ export type EnumQueryModeFieldRefInput<$PrismaModel> = FieldRefInputType<$Prisma
  * Reference to a field of type 'RelationshipStatus'
  */
 export type EnumRelationshipStatusFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'RelationshipStatus'>
+    
+
+
+/**
+ * Reference to a field of type 'RelationshipAction'
+ */
+export type EnumRelationshipActionFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'RelationshipAction'>
     
 
 
@@ -899,6 +995,7 @@ export type GlobalOmitConfig = {
   user?: Prisma.UserOmit
   account?: Prisma.AccountOmit
   relationship?: Prisma.RelationshipOmit
+  relationshipActivity?: Prisma.RelationshipActivityOmit
 }
 
 /* Types for Logging */

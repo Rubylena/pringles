@@ -2,10 +2,10 @@ import { NextRequest, NextResponse } from "next/server";
 import { auth } from "@/app/lib/auth";
 import { prisma } from "@/app/lib/prisma";
 import type { PrismaError } from "@/app/types/errors";
-import { sanitizeString, sanitizeURL, validateURL } from "@/app/lib/validation";
+import { sanitizeString, sanitizeURL } from "@/app/lib/validation";
 
 // GET - Retrieve user's account
-export async function GET(request: NextRequest) {
+export async function GET() {
   try {
     const session = await auth();
 
@@ -82,7 +82,7 @@ export async function PUT(request: NextRequest) {
     const sanitizedLocation =
       location !== undefined ? sanitizeString(location, 100) : undefined;
 
-    let sanitizedWebsite =
+    const sanitizedWebsite =
       website !== undefined ? sanitizeURL(website) : undefined;
     if (website && !sanitizedWebsite) {
       return NextResponse.json(
@@ -91,7 +91,7 @@ export async function PUT(request: NextRequest) {
       );
     }
 
-    let sanitizedAvatar =
+    const sanitizedAvatar =
       avatar !== undefined ? sanitizeURL(avatar) : undefined;
     if (avatar && !sanitizedAvatar) {
       return NextResponse.json(

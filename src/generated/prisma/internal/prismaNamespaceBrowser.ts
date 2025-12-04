@@ -53,7 +53,8 @@ export const AnyNull = runtime.AnyNull
 export const ModelName = {
   User: 'User',
   Account: 'Account',
-  Relationship: 'Relationship'
+  Relationship: 'Relationship',
+  RelationshipActivity: 'RelationshipActivity'
 } as const
 
 export type ModelName = (typeof ModelName)[keyof typeof ModelName]
@@ -109,6 +110,19 @@ export const RelationshipScalarFieldEnum = {
 } as const
 
 export type RelationshipScalarFieldEnum = (typeof RelationshipScalarFieldEnum)[keyof typeof RelationshipScalarFieldEnum]
+
+
+export const RelationshipActivityScalarFieldEnum = {
+  id: 'id',
+  relationshipId: 'relationshipId',
+  action: 'action',
+  performedById: 'performedById',
+  previousStatus: 'previousStatus',
+  newStatus: 'newStatus',
+  createdAt: 'createdAt'
+} as const
+
+export type RelationshipActivityScalarFieldEnum = (typeof RelationshipActivityScalarFieldEnum)[keyof typeof RelationshipActivityScalarFieldEnum]
 
 
 export const SortOrder = {
@@ -181,4 +195,13 @@ export const RelationshipOrderByRelevanceFieldEnum = {
 } as const
 
 export type RelationshipOrderByRelevanceFieldEnum = (typeof RelationshipOrderByRelevanceFieldEnum)[keyof typeof RelationshipOrderByRelevanceFieldEnum]
+
+
+export const RelationshipActivityOrderByRelevanceFieldEnum = {
+  id: 'id',
+  relationshipId: 'relationshipId',
+  performedById: 'performedById'
+} as const
+
+export type RelationshipActivityOrderByRelevanceFieldEnum = (typeof RelationshipActivityOrderByRelevanceFieldEnum)[keyof typeof RelationshipActivityOrderByRelevanceFieldEnum]
 
