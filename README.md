@@ -1,12 +1,16 @@
 # Pringles - Abbey Assessment
 
-A full-stack Pringleslication built with Next.js, TypeScript, PostgreSQL, and NextAuth.js. This application demonstrates authentication, user accounts, and relationship management (friends/followers system).
+A full-stack application built with Next.js, TypeScript, MySQL, and NextAuth.js. This application demonstrates authentication, user accounts, and relationship management (friends/followers system) with comprehensive security, accessibility, and activity tracking features.
 
 ## Features
 
 - ✅ **Authentication**: Login/Logout with session handling using NextAuth.js
 - ✅ **User Accounts**: Store and retrieve user-specific account information (bio, location, website, avatar)
 - ✅ **Relationships**: Friend/follower system with request management (send, accept, reject, remove)
+- ✅ **Activity History**: Complete audit trail of all relationship activities (requests, acceptances, rejections)
+- ✅ **Security**: Input validation, sanitization, and authorization checks
+- ✅ **Accessibility**: Full ARIA support, keyboard navigation, and screen reader compatibility
+- ✅ **User Experience**: Confirmation dialogs for critical actions, error handling, and responsive design
 
 ## Tech Stack
 
@@ -57,15 +61,17 @@ NEXTAUTH_SECRET="your-secret-key-here-change-in-production"
 ### 4. Set Up the Database
 
 ```bash
-# Generate Prisma Client (required before first run)
-npm run prisma:generate
+# Run database migrations (creates tables including activity history)
+npx prisma migrate dev
 
-# Run database migrations
-npm run migrate
+# Generate Prisma Client (required after migrations)
+npm run prisma:generate
 
 # (Optional) Open Prisma Studio to view your database
 npx prisma studio
 ```
+
+**Important**: Always run `npm run prisma:generate` after running migrations to ensure the Prisma client includes all new models.
 
 **Note**: This project uses Prisma 7 with MySQL, which requires:
 
@@ -93,14 +99,18 @@ abbey-assessment/
 │   │   ├── accounts/route.ts              # Account CRUD operations
 │   │   ├── relationships/
 │   │   │   ├── route.ts                  # List/create relationships
-│   │   │   └── [id]/route.ts             # Update/delete relationships
+│   │   │   ├── [id]/route.ts             # Update/delete relationships
+│   │   │   └── [id]/activities/route.ts  # Activity history endpoint
 │   │   └── users/search/route.ts         # User search
 │   ├── components/
 │   │   ├── Navbar.tsx                    # Navigation component
-│   │   └── SessionProvider.tsx           # NextAuth session provider
+│   │   ├── ConfirmDialog.tsx              # Confirmation dialog component
+│   │   ├── SessionProvider.tsx            # NextAuth session provider
+│   │   └── Toaster.tsx                   # Toast notifications
 │   ├── lib/
 │   │   ├── auth.ts                       # NextAuth configuration
-│   │   └── prisma.ts                     # Prisma client
+│   │   ├── prisma.ts                     # Prisma client
+│   │   └── validation.ts                 # Input validation utilities
 │   ├── types/
 │   │   └── next-auth.d.ts                # NextAuth type definitions
 │   ├── dashboard/page.tsx                # Dashboard page
@@ -132,6 +142,7 @@ abbey-assessment/
 - `POST /api/relationships` - Send a friend request
 - `PUT /api/relationships/[id]` - Update relationship status
 - `DELETE /api/relationships/[id]` - Delete a relationship
+- `GET /api/relationships/[id]/activities` - Get activity history for a relationship
 
 ### Users
 
@@ -166,6 +177,16 @@ abbey-assessment/
 - `status` (Enum: PENDING, ACCEPTED, BLOCKED)
 - `createdAt`, `updatedAt`
 
+### RelationshipActivity
+
+- `id` (String, CUID)
+- `relationshipId` (String, foreign key to Relationship)
+- `action` (Enum: REQUEST_SENT, REQUEST_ACCEPTED, REQUEST_REJECTED, REQUEST_CANCELLED, RELATIONSHIP_REMOVED, RELATIONSHIP_BLOCKED, RELATIONSHIP_UNBLOCKED)
+- `performedById` (String, foreign key to User)
+- `previousStatus` (RelationshipStatus, optional)
+- `newStatus` (RelationshipStatus, optional)
+- `createdAt` (DateTime)
+
 ## Testing the Application
 
 ### Frontend Testing (Browser)
@@ -191,9 +212,11 @@ abbey-assessment/
 4. **Manage Friends**:
    - Navigate to `/friends`
    - Search for users by email or name
-   - Send friend requests
-   - Accept/reject incoming requests
+   - Send friend requests (with confirmation dialog)
+   - Accept/reject incoming requests (with confirmation dialogs)
    - View all relationships in different tabs
+   - View activity history for each relationship
+   - Remove friends (with confirmation dialog)
 
 ### Backend Testing (Postman/API Client)
 
@@ -269,13 +292,20 @@ abbey-assessment/
    }
    ```
 
+8. **Get Activity History**:
+
+   ```
+   GET http://localhost:3000/api/relationships/<relationship-id>/activities
+   Cookie: next-auth.session-token=<your-session-token>
+   ```
+
 ## Production Deployment
 
 ### Environment Variables for Production
 
 Make sure to set these environment variables in your hosting platform:
 
-- `DATABASE_URL` - Your production PostgreSQL connection string
+- `DATABASE_URL` - Your production MySQL connection string
 - `NEXTAUTH_URL` - Your production URL (e.g., `https://yourdomain.com`)
 - `NEXTAUTH_SECRET` - A secure random string
 
@@ -296,6 +326,32 @@ npm start
   - Google Cloud SQL (MySQL)
   - Local MySQL installation
 
+## Security Features
+
+- **Input Validation**: All user inputs are validated and sanitized
+- **URL Validation**: Avatar and website URLs are validated before storage
+- **SQL Injection Prevention**: Prisma ORM with parameterized queries
+- **XSS Prevention**: HTML/script tags are stripped from user inputs
+- **Authorization Checks**: Users can only modify their own data and relationships
+- **User ID Validation**: CUID format validation for all user IDs
+
+## Accessibility Features
+
+- **ARIA Labels**: All interactive elements have proper ARIA labels
+- **Keyboard Navigation**: Full keyboard support with visible focus indicators
+- **Screen Reader Support**: Semantic HTML and proper role attributes
+- **Focus Management**: Proper focus trapping in modals and dialogs
+- **Color Contrast**: Dark mode support with proper contrast ratios
+
+## User Experience Features
+
+- **Confirmation Dialogs**: Critical actions (logout, friend requests, deletions) require confirmation
+- **Activity History**: Complete audit trail of all relationship activities
+- **Error Handling**: User-friendly error messages with toast notifications
+- **Loading States**: Visual feedback during async operations
+- **Responsive Design**: Mobile-first design that works on all screen sizes
+- **Image Optimization**: Next.js Image component for optimized avatar loading
+
 ## Notes
 
 - Passwords are hashed using bcryptjs
@@ -303,6 +359,8 @@ npm start
 - The application uses Prisma for type-safe database access
 - All API routes are protected and require authentication (except registration)
 - The UI is responsive and supports dark mode
+- Activity history requires running `npm run prisma:generate` after migrations
+- All user inputs are sanitized to prevent XSS attacks
 
 ## License
 
