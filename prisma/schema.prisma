@@ -1,0 +1,89 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+generator client {
+  provider = "prisma-client"
+  output   = "../src/generated/prisma"
+  engine   = "client"
+}
+
+datasource db {
+  provider = "mysql"
+}
+
+model User {
+  id        String   @id @default(cuid())
+  email     String   @unique
+  password  String
+  name      String?
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  account          Account?
+  sentRequests     Relationship[] @relation("UserSentRequests")
+  receivedRequests Relationship[] @relation("UserReceivedRequests")
+  activities       RelationshipActivity[] @relation("UserActivities")
+
+  @@map("users")
+}
+
+model Account {
+  id        String   @id @default(cuid())
+  userId    String   @unique
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  bio       String?
+  location  String?
+  website   String?
+  avatar    String?
+  metadata  Json? // For storing additional account-specific data
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@map("accounts")
+}
+
+model Relationship {
+  id          String             @id @default(cuid())
+  requesterId String
+  addresseeId String
+  status      RelationshipStatus @default(PENDING)
+  createdAt   DateTime           @default(now())
+  updatedAt   DateTime           @updatedAt
+
+  requester User @relation("UserSentRequests", fields: [requesterId], references: [id], onDelete: Cascade)
+  addressee User @relation("UserReceivedRequests", fields: [addresseeId], references: [id], onDelete: Cascade)
+  activities RelationshipActivity[]
+
+  @@unique([requesterId, addresseeId])
+  @@map("relationships")
+}
+
+model RelationshipActivity {
+  id             String   @id @default(cuid())
+  relationshipId String
+  relationship   Relationship @relation(fields: [relationshipId], references: [id], onDelete: Cascade)
+  action         RelationshipAction
+  performedById  String
+  performedBy    User     @relation("UserActivities", fields: [performedById], references: [id], onDelete: Cascade)
+  previousStatus RelationshipStatus?
+  newStatus      RelationshipStatus?
+  createdAt      DateTime @default(now())
+
+  @@map("relationship_activities")
+}
+
+enum RelationshipStatus {
+  PENDING
+  ACCEPTED
+  BLOCKED
+}
+
+enum RelationshipAction {
+  REQUEST_SENT
+  REQUEST_ACCEPTED
+  REQUEST_REJECTED
+  REQUEST_CANCELLED
+  RELATIONSHIP_REMOVED
+  RELATIONSHIP_BLOCKED
+  RELATIONSHIP_UNBLOCKED
+}
